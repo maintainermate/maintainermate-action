@@ -1,0 +1,29 @@
+name: MaintainerMate Triage
+description: Heuristic PR triage — secret-pattern scan (incl. Stellar secret seeds), label suggestions, and a summary comment.
+author: Naajih Siraj
+branding:
+  icon: shield
+  color: purple
+inputs:
+  github-token:
+    description: Token used to read PR files and post/update the triage comment. Use secrets.GITHUB_TOKEN.
+    required: true
+    default: ${{ github.token }}
+  config-path:
+    description: Path to an optional MaintainerMate config file in the consuming repository.
+    required: false
+    default: .github/maintainermate.yml
+  fail-on-secrets:
+    description: Fail the workflow run when possible secrets are found in added lines.
+    required: false
+    default: 'false'
+outputs:
+  labels:
+    description: Comma-separated suggested labels.
+  secret-findings:
+    description: Number of possible secrets found in added lines.
+  summary:
+    description: One-line triage summary.
+runs:
+  using: node20
+  main: index.js

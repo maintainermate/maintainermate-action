@@ -1,0 +1,1 @@
+{"description":"GitHub Action wrapper for MaintainerMate PR triage","engines":{"node":">=20"},"license":"MIT","main":"index.js","name":"maintainermate-action","scripts":{"test":"node --test test/*.test.js"},"version":"0.1.0"}
